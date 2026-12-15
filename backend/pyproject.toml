@@ -1,0 +1,48 @@
+[project]
+name = "ai-workflow-assistant-backend"
+version = "0.1.0"
+description = "FastAPI backend for the AI Enterprise Workflow Assistant."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.1",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "uvicorn>=0.57.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.uv]
+# This is an application, not a library: uv installs dependencies only and
+# does not build/install the project itself as a package.
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Make the `app` package importable from tests without installing it.
+pythonpath = ["."]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # import sorting
+    "B",    # flake8-bugbear (likely bugs)
+    "UP",   # pyupgrade (modern syntax)
+    "SIM",  # flake8-simplify
+    "N",    # pep8-naming
+]
+
+[tool.ruff.format]
+quote-style = "double"
